@@ -163,7 +163,7 @@ class BookingUiSelenideTest {
         // Остались на форме, блок ошибок виден, и в нём что-то про пересечение
         //Номер 501 уже забронирован
         $(".errors").shouldBe(visible);
-        $(".errors").shouldHave(text("Номер " + room + " уже забронирован dododod"));
+        $(".errors").shouldHave(text("Номер " + room + " уже забронирован"));
     }
 
     @Step("  Форматирование даты : inputId = {inputId}  date = {date}")
