@@ -44,6 +44,23 @@ jobs:
           java-version: '17'
           cache: maven
 
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('**/pom.xml') }}
+
+      - name: Install Playwright system dependencies
+        run: |
+          sudo mvn exec:java -e \
+            -D exec.mainClass=com.microsoft.playwright.CLI \
+            -D exec.args="install-deps"
+
+      - name: Install Playwright browsers
+        run: mvn exec:java -e \
+          -D exec.mainClass=com.microsoft.playwright.CLI \
+          -D exec.args="install chromium"
+
       - name: Run e2e tests
         run: mvn test -Dgroups=e2e
 
