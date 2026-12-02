@@ -44,13 +44,7 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Cache Playwright browsers
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ hashFiles('**/pom.xml') }}
-
-      - name: Install Playwright browsers and deps
+      - name: Install Playwright browsers and system dependencies
         run: >
           mvn -B exec:java -e
           -D exec.mainClass=com.microsoft.playwright.CLI
