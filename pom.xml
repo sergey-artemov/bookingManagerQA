@@ -11,7 +11,7 @@
 
 	<groupId>com.sergart</groupId>
 	<artifactId>booking-manager-qa</artifactId>
-	<version>1.3.0</version>
+	<version>1.3.2</version>
     <name>booking-manager-qa</name>
     <description>Pet project for QA: manual + automated testing (API + DB) + GitHub ACtions</description>
 
@@ -211,6 +211,7 @@
 					</execution>
 				</executions>
 			</plugin>
+
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
@@ -218,13 +219,6 @@
 					<environmentVariables>
 						<DOCKER_HOST>npipe:////./pipe/dockerDesktopLinuxEngine</DOCKER_HOST>
 					</environmentVariables>
-				</configuration>
-			</plugin>
-
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-surefire-plugin</artifactId>
-				<configuration>
 					<argLine>
 						-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
 						-Dorg.aspectj.dump.directory=${project.build.directory}/ajdump
