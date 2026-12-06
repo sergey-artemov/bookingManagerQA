@@ -25,7 +25,7 @@
 - PostgreSQL 15 (Docker, docker-compose)
 - Flyway — миграции и начальные тестовые данные
 - Lombok
-- Тесты: JUnit 5, Rest Assured, Testcontainers (в планах — см. Roadmap)
+- Тесты: JUnit 5, Rest Assured, Testcontainers
 
 ## Запуск
 

@@ -36,6 +36,8 @@ import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$x;
 import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.Selenide.webdriver;
+import static com.codeborne.selenide.WebDriverConditions.urlContaining;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -77,6 +79,17 @@ class BookingUiSelenideTest {
                 // .includeSelenideSteps(true)   // каждое действие Selenide как отдельный шаг
         );
         BookingQaTestUtils.writeEnvironment();
+    }
+
+    @Test
+    @Story("Открыть страницу бронирования")
+    @DisplayName("Тестирование редиректа с корневого URL - Selenide")
+    @Description("Тестирование редиректа с корневого URL")
+    @Severity(SeverityLevel.NORMAL)
+    @Owner("Sergey")
+    void selenide_checkRootURL() {
+        open("http://localhost:" + port);
+        webdriver().shouldHave(urlContaining("/bookings"));
     }
 
     @Test
