@@ -104,6 +104,17 @@ class BookingUiPlaywrightTest {
     }
 
     @Test
+    @Story("Открыть страницу бронирования")
+    @DisplayName("Тестирование редиректа с корневого URL - Playwright")
+    @Description("Тестирование редиректа с корневого URL")
+    @Severity(SeverityLevel.NORMAL)
+    @Owner("Sergey")
+    void playwright_checkRootURL() {
+        page.navigate("http://localhost:" + port);
+        assertThat(page.url()).isEqualTo("http://localhost:" + port + "/bookings");
+    }
+
+    @Test
     @Story("Создание бронирования")
     @DisplayName("Полный цикл бронирования Е2Е  Playwright")
     @Description("Полный цикл бронирования e2e : заполнение, сохранение, удаление с подтверждением")
